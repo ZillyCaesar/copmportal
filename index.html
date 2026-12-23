@@ -948,7 +948,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
       <div class="nav-actions">
         <div class="sync-pill" id="syncBadge" title="Status Koneksi Google Sheets">
           <span class="sync-dot" id="syncDot"></span>
-          <span id="syncText">Mode Lokal</span>
+          <span id="syncText">Menghubungkan...</span>
         </div>
         <button class="btn-admin-toggle" id="btnAdminNav" onclick="handleAdminClick()">
           <span>🔒 Sekretaris</span>
@@ -1190,7 +1190,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
             <div class="form-group full">
               <label>URL Web App Google Apps Script (Sinkronisasi Sheets + Email Otomatis)</label>
               <input type="url" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
-              <span class="hint">Tempel URL hasil Deploy dari file <code>apps-script-backend.js</code> di Google Sheets.</span>
+              <span class="hint">URL Web App default sudah tertanam permanen untuk seluruh perangkat.</span>
             </div>
 
             <div class="form-group">
@@ -1200,7 +1200,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
 
             <div class="form-group">
               <label>PIN Akses Dashboard Sekretaris</label>
-              <input type="text" id="cfgAdminPin" placeholder="2026" maxlength="10" />
+              <input type="password" id="cfgAdminPin" placeholder="••••••" maxlength="10" />
             </div>
           </div>
 
@@ -1227,7 +1227,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
   <div class="modal-backdrop" id="pinModal">
     <div class="modal-box">
       <h3 style="font-size: 16px; font-weight: 800; color: var(--yellow);">🔒 Akses Sekretaris Media Branding</h3>
-      <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">Masukkan PIN untuk mengelola disposisi PIC, status tiket, dan arsip COPM Keluar. (PIN default: <strong>2026</strong>)</p>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">Masukkan PIN khusus Sekretaris untuk mengelola disposisi PIC, status tiket, dan arsip COPM Keluar.</p>
       <div class="form-group" style="margin-top: 14px;">
         <input type="password" id="pinInput" placeholder="Masukkan PIN..." onkeydown="if(event.key==='Enter') verifyPin()" />
       </div>
@@ -1242,12 +1242,12 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
 
   <script>
     // =========================================================================
-    // KONFIGURASI DEFAULT (BISA DIUBAH LANGSUNG DARI MENU PENGATURAN WEB)
+    // KONFIGURASI DEFAULT PERMANEN UNTUK SEMUA PERANGKAT
     // =========================================================================
     const DEFAULT_CONFIG = {
-      scriptUrl: "", // Isi dengan URL Web App Google Apps Script jika ingin hardcode saat deploy
+      scriptUrl: "https://script.google.com/macros/s/AKfycbw6uh0p7U_Fe0Vb-kUpVUIFkkiolDuLTY0Qc60dkfChj9cav2SFQhGJvfxYyydmg_-lEQ/exec",
       secretaryEmail: "zillycaesar@apps.ipb.ac.id",
-      adminPin: "2026"
+      adminPin: "090106"
     };
 
     const DEFAULT_PICS = [
@@ -1296,8 +1296,15 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
       }
     ];
 
-    // State Management
-    let config = JSON.parse(localStorage.getItem("copm_config")) || DEFAULT_CONFIG;
+    // State Management (Memastikan scriptUrl & PIN default selalu aktif lintas perangkat)
+    const savedConfig = JSON.parse(localStorage.getItem("copm_config")) || {};
+    let config = {
+      scriptUrl: (savedConfig.scriptUrl && savedConfig.scriptUrl.startsWith("https://")) ? savedConfig.scriptUrl : DEFAULT_CONFIG.scriptUrl,
+      secretaryEmail: savedConfig.secretaryEmail || DEFAULT_CONFIG.secretaryEmail,
+      adminPin: (savedConfig.adminPin && savedConfig.adminPin !== "2026") ? savedConfig.adminPin : DEFAULT_CONFIG.adminPin
+    };
+    localStorage.setItem("copm_config", JSON.stringify(config));
+
     let pics = JSON.parse(localStorage.getItem("copm_pics")) || DEFAULT_PICS;
     let tickets = JSON.parse(localStorage.getItem("copm_tickets")) || SAMPLE_TICKETS;
     let isAdminUnlocked = sessionStorage.getItem("copm_admin") === "1";
@@ -1316,7 +1323,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3000);
+      setTimeout(() => el.classList.remove("show"), 3200);
     }
 
     function updateSyncIndicator() {
@@ -1327,7 +1334,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
         txt.textContent = "Google Sheets Aktif";
       } else {
         dot.classList.remove("online");
-        txt.textContent = "Mode Lokal (Belum Link Sheets)";
+        txt.textContent = "Mode Lokal";
       }
     }
 
@@ -1400,23 +1407,28 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
         secretaryEmail: config.secretaryEmail
       };
 
-      // Kirim ke Google Apps Script jika URL sudah terpasang
+      // Kirim ke Google Apps Script menggunakan text/plain agar bebas CORS preflight di semua browser/HP
       if (config.scriptUrl && config.scriptUrl.startsWith("https://")) {
         try {
           const res = await fetch(config.scriptUrl, {
             method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
             body: JSON.stringify(newTicket)
           });
           const json = await res.json();
-          if (json && json.ticketId) {
-            newTicket.ticketId = json.ticketId;
+          if (json && json.ok) {
+            if (json.ticketId) newTicket.ticketId = json.ticketId;
+            showToast("Tersimpan ke Google Sheets & Email Terkirim!");
+          } else {
+            showToast("Gagal dari server Sheets: " + (json.error || "Unknown error"));
           }
-          showToast("Tersimpan ke Google Sheets & Email Terkirim!");
         } catch (err) {
-          showToast("Tersimpan lokal (cek izin deployment Apps Script).");
+          showToast("Koneksi terhambat, cek izin 'Anyone' pada Web App Apps Script.");
         }
       } else {
-        showToast("Tiket dibuat! Hubungkan Google Sheets untuk email otomatis.");
+        showToast("Tiket dibuat secara lokal.");
       }
 
       tickets.unshift(newTicket);
@@ -1453,7 +1465,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
     // Sync GET from Google Sheets
     async function syncFromCloud(notify = true) {
       if (!config.scriptUrl || !config.scriptUrl.startsWith("https://")) {
-        if (notify) showToast("URL Google Apps Script belum diatur di menu Sekretaris.");
+        if (notify) showToast("URL Google Apps Script belum diatur.");
         return;
       }
       try {
@@ -1741,6 +1753,9 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
         try {
           await fetch(config.scriptUrl, {
             method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
             body: JSON.stringify({
               action: "update",
               ticketId,
@@ -1793,14 +1808,14 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
     function renderSettingsForm() {
       document.getElementById("cfgScriptUrl").value = config.scriptUrl || "";
       document.getElementById("cfgSecEmail").value = config.secretaryEmail || "";
-      document.getElementById("cfgAdminPin").value = config.adminPin || "2026";
+      document.getElementById("cfgAdminPin").value = config.adminPin || "090106";
       renderPicManager();
     }
 
     function saveSettings() {
-      config.scriptUrl = document.getElementById("cfgScriptUrl").value.trim();
-      config.secretaryEmail = document.getElementById("cfgSecEmail").value.trim();
-      config.adminPin = document.getElementById("cfgAdminPin").value.trim() || "2026";
+      config.scriptUrl = document.getElementById("cfgScriptUrl").value.trim() || DEFAULT_CONFIG.scriptUrl;
+      config.secretaryEmail = document.getElementById("cfgSecEmail").value.trim() || DEFAULT_CONFIG.secretaryEmail;
+      config.adminPin = document.getElementById("cfgAdminPin").value.trim() || DEFAULT_CONFIG.adminPin;
       localStorage.setItem("copm_config", JSON.stringify(config));
       updateSyncIndicator();
       showToast("Pengaturan berhasil disimpan!");
