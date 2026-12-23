@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COPM Portal — Media Branding Himpunan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070709;
+      --bg-grad: linear-gradient(145deg, #070709 0%, #100E17 50%, #161122 100%);
+      --surface-1: rgba(20, 19, 28, 0.88);
+      --surface-2: rgba(28, 26, 40, 0.92);
+      --surface-input: #0D0C12;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 225, 0, 0.35);
+      --yellow: #FFE100;
+      --yellow-hover: #F5D500;
+      --yellow-soft: rgba(255, 225, 0, 0.12);
+      --purple-start: #760081;
+      --purple-end: #EA00FF;
+      --purple-grad: linear-gradient(135deg, #760081 0%, #EA00FF 100%);
+      --purple-soft: rgba(234, 0, 255, 0.13);
+      --text-main: #F8FAFC;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+      --success: #22C55E;
+      --danger: #EF4444;
+      --info: #38BDF8;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 18px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient glow */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -140px;
+      right: -120px;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(234, 0, 255, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -160px;
+      left: -120px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255, 225, 0, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 9, 13, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--purple-grad);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(234, 0, 255, 0.35);
+      border: 1px solid rgba(255, 225, 0, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-text h1 span {
+      color: var(--yellow);
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+
+    .sync-dot.online {
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .btn-admin-toggle {
+      background: var(--surface-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-admin-toggle:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .btn-admin-toggle.active {
+      background: var(--purple-grad);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Hero & Mobile-First Primary Actions */
+    .hero-card {
+      margin-top: 20px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--yellow), var(--purple-start), var(--purple-end));
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--yellow);
+      background: var(--yellow-soft);
+      border: 1px solid rgba(255, 225, 0, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(20px, 3.2vw, 26px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin-top: 4px;
+      max-width: 620px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat-box {
+      background: rgba(11, 10, 16, 0.75);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .stat-box .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .stat-box.purple .num {
+      color: #F0ABFC;
+    }
+
+    .stat-box.green .num {
+      color: #4ADE80;
+    }
+
+    .stat-box.red .num {
+      color: #F87171;
+    }
+
+    .stat-box .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 2 Big Primary Mode Switcher Buttons */
+    .primary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 225, 0, 0.45);
+    }
+
+    .action-btn.active-yellow {
+      background: var(--yellow);
+      color: #09090B;
+      border-color: var(--yellow);
+      box-shadow: 0 10px 26px -8px rgba(255, 225, 0, 0.45);
+    }
+
+    .action-btn.active-yellow .act-desc {
+      color: #27272A;
+    }
+
+    .action-btn.active-purple {
+      background: var(--purple-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 10px 26px -8px rgba(234, 0, 255, 0.45);
+    }
+
+    .action-btn.active-purple .act-desc {
+      color: #F3E8FF;
+    }
+
+    .act-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .act-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .act-icon {
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .view-section {
+      display: none;
+      margin-top: 18px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+
+    label .req {
+      color: var(--yellow);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(255, 225, 0, 0.14);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* Urgent Banner */
+    .urgent-box {
+      display: none;
+      grid-column: 1 / -1;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .urgent-box.show {
+      display: block;
+    }
+
+    .urgent-title {
+      color: #FCA5A5;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #09090B;
+    }
+
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-purple {
+      background: var(--purple-grad);
+      color: #FFFFFF;
+    }
+
+    .btn-purple:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .btn-wa {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .btn-wa:hover {
+      background: #15803D;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    /* Receipt Box after Submit */
+    .receipt-modal {
+      display: none;
+      margin-top: 16px;
+      background: linear-gradient(145deg, rgba(118, 0, 129, 0.22), rgba(24, 24, 32, 0.95));
+      border: 1px solid var(--purple-end);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .receipt-modal.show {
+      display: block;
+    }
+
+    .ticket-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      background: #09090B;
+      color: var(--yellow);
+      border: 1px dashed var(--yellow);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      margin: 10px 0;
+    }
+
+    /* Tracker & Ticket Cards */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ticket-item {
+      background: rgba(13, 12, 18, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .ticket-item:hover {
+      border-color: rgba(255, 225, 0, 0.3);
+    }
+
+    .ticket-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .code-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--yellow);
+      background: var(--yellow-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .div-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #F5D0FE;
+      background: var(--purple-soft);
+      border: 1px solid rgba(234, 0, 255, 0.25);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .urgent-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #FECACA;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .st-wait { background: rgba(161, 161, 170, 0.16); color: #D4D4D8; }
+    .st-work { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; }
+    .st-rev  { background: rgba(255, 225, 0, 0.16); color: var(--yellow); }
+    .st-done { background: rgba(34, 197, 94, 0.18); color: #86EFAC; }
+
+    .ticket-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ticket-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* 4-step progress */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .step {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-align: center;
+      border-top: 3px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .step.done {
+      color: #E4E4E7;
+      border-top-color: var(--purple-end);
+      background: rgba(234, 0, 255, 0.09);
+    }
+
+    .step.current {
+      color: var(--yellow);
+      border-top-color: var(--yellow);
+      background: rgba(255, 225, 0, 0.1);
+    }
+
+    .output-banner {
+      margin-top: 10px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    /* Admin Dashboard */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .admin-tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: var(--yellow);
+      color: #09090B;
+      border-color: var(--yellow);
+    }
+
+    .workload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pic-card {
+      background: rgba(11, 10, 16, 0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .pic-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pic-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--yellow);
+      margin-top: 2px;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--purple-grad);
+      border-radius: 999px;
+    }
+
+    .admin-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .admin-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: grid;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: #12111A;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #181722;
+      color: #fff;
+      border: 1px solid var(--yellow);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      z-index: 80;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 700px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .primary-actions { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .filter-bar { grid-template-columns: 1fr; }
+      .admin-controls { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: repeat(2, 1fr); }
+    }
+
+/* ===== Lapisan tampilan modern ===== */
+:root{--radius-lg:24px;--radius-md:14px;--radius-sm:10px}
+html{color-scheme:dark}
+.container{max-width:1080px;padding:0 20px 80px}
+.nav-inner{max-width:1080px;padding:12px 20px}
+header{background:rgba(7,7,9,.7);backdrop-filter:blur(20px) saturate(160%)}
+.brand-logo{font-size:11px;border-radius:12px}
+.hero-card{background:none;border:0;box-shadow:none;padding:44px 0 0;overflow:visible}
+.hero-card::before{display:none}
+.eyebrow{text-transform:none;letter-spacing:0;background:none;border:0;padding:0;font-size:13px}
+.hero-title{font-size:clamp(30px,5.4vw,52px);letter-spacing:-.035em;line-height:1.08;max-width:760px;text-wrap:balance}
+.hero-sub{font-size:15px;margin-top:14px}
+.stats-strip{gap:0;margin-top:30px;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.stat-box{background:none;border:0;border-radius:0;padding:18px 22px;box-shadow:inset -1px -1px 0 var(--border)}
+.stat-box .num{font-size:32px;line-height:1.1}
+.stat-box .lbl{font-size:12px}
+.primary-actions{gap:6px;padding:6px;background:var(--surface-1);border:1px solid var(--border);border-radius:20px}
+.action-btn{border-color:transparent;background:transparent}
+.action-btn:hover{transform:none;background:var(--surface-2)}
+.action-btn.active-yellow:hover{background:var(--yellow)}
+.action-btn.active-purple:hover{background:var(--purple-grad)}
+.card{padding:clamp(18px,3.5vw,34px)}
+.card-header h2{font-size:20px;letter-spacing:-.02em}
+.form-grid{gap:18px}
+input,select,textarea{min-height:46px;padding:11px 14px;font-size:14px;border-radius:12px}
+input:hover,select:hover,textarea:hover{border-color:rgba(255,255,255,.2)}
+.btn{border-radius:999px}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.ticket-item{padding:20px;border-radius:18px;background:var(--surface-input)}
+.ticket-title{font-size:17px;letter-spacing:-.01em}
+.code-tag{cursor:copy}
+.step{background:none;text-align:left;padding:8px 0 0;border-radius:0}
+.step.done,.step.current{background:none}
+.modal-box{background:var(--surface-2)}
+.toast{border-radius:999px}
+/* chip */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface-input);border:1px solid var(--border);color:var(--text-muted);border-radius:999px;padding:8px 14px;font:600 12.5px inherit;font-family:inherit;cursor:pointer}
+.chip:hover{border-color:var(--yellow);color:var(--text-main)}
+.chip[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#09090B}
+#viewTrack .chips{margin-bottom:16px}
+.native-hidden{position:absolute;bottom:0;left:0;opacity:0;pointer-events:none;height:1px;min-height:0;padding:0}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.progress .bar-track{flex:1;margin:0}
+.bar-fill{transition:width .25s}
+.due{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--purple-soft);color:#F5D0FE;font-size:11px;font-weight:700}
+.due.late{background:rgba(239,68,68,.22);color:#FECACA}
+/* palet perintah */
+dialog.cmd{margin:12vh auto auto;width:min(560px,92vw);background:var(--surface-2);color:var(--text-main);border:1px solid var(--border-strong);border-radius:20px;padding:12px;box-shadow:var(--shadow-card)}
+dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.cmd-list{max-height:46vh;overflow:auto;margin-top:8px}
+.cmd-item{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;color:inherit;font-family:inherit;font-size:13.5px;padding:11px 12px;cursor:pointer}
+.cmd-item:hover,.cmd-item:focus-visible{background:var(--yellow-soft);color:var(--yellow)}
+@media (max-width:700px){
+ .hero-card{padding-top:26px}
+ .container{padding:0 14px 120px}
+ .nav-inner{padding:10px 14px}
+ .brand-text p,#syncText,#btnCmd{display:none}
+ .primary-actions{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;grid-template-columns:1fr 1fr;margin:0;background:#12111A}
+ .action-btn{justify-content:center;text-align:center;padding:11px 8px}
+ .act-desc,.act-icon{display:none}
+ .act-title{font-size:12px}
+ .toast{bottom:96px;left:14px;right:14px;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand" onclick="switchMainView('form')">
+        <div class="brand-logo">COPM</div>
+        <div class="brand-text">
+          <h1>COPM <span>PORTAL</span></h1>
+          <p>Media Branding • Komunikasi & Publikasi</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <div class="sync-pill" id="syncBadge" title="Status Koneksi Google Sheets">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Mode Lokal</span>
+        </div>
+        <button class="btn-admin-toggle" id="btnAdminNav" onclick="handleAdminClick()">
+          <span>🔒 Sekretaris</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO & 2 AKSI UTAMA -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">Sistem Terintegrasi Google Sheets & Email</div>
+          <h2 class="hero-title">Portal Pengajuan & Pelacakan Publikasi</h2>
+          <p class="hero-sub">Ajukan kebutuhan desain, video, atau dokumentasi divisi Anda, pantau status pengerjaan secara langsung, dan akses arsip hasil publikasi dalam satu pintu.</p>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="num" id="statTotal">0</div>
+          <div class="lbl">Total Tiket COPM</div>
+        </div>
+        <div class="stat-box purple">
+          <div class="num" id="statActive">0</div>
+          <div class="lbl">Sedang Diproses</div>
+        </div>
+        <div class="stat-box green">
+          <div class="num" id="statDone">0</div>
+          <div class="lbl">Selesai / Terbit</div>
+        </div>
+        <div class="stat-box red">
+          <div class="num" id="statUrgent">0</div>
+          <div class="lbl">Prioritas Urgent</div>
+        </div>
+      </div>
+
+      <div class="primary-actions" id="publicActions">
+        <button class="action-btn active-yellow" id="btnTabForm" onclick="switchMainView('form')">
+          <div>
+            <span class="act-title">+ Ajukan Permintaan (COPM Masuk)</span>
+            <span class="act-desc">Isi brief kegiatan, dapatkan kode tiket & notifikasi otomatis</span>
+          </div>
+          <span class="act-icon">→</span>
+        </button>
+        <button class="action-btn" id="btnTabTrack" onclick="switchMainView('track')">
+          <div>
+            <span class="act-title">Lacak Status & Hasil (COPM Keluar)</span>
+            <span class="act-desc">Cek progres 4 tahap & unduh tautan hasil publikasi</span>
+          </div>
+          <span class="act-icon">⌕</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: FORM PENGAJUAN COPM MASUK -->
+    <section class="view-section active" id="viewForm">
+      <div class="card">
+        <div class="card-header">
+          <h2>Formulir Pengajuan COPM Masuk</h2>
+          <span class="hint">Format Tiket Otomatis: <strong style="color:var(--yellow)">COPMNoUrut-DDMMYY</strong></span>
+        </div>
+
+        <form id="copmForm" onsubmit="submitCopmForm(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nama Pengirim / Penanggung Jawab <span class="req">*</span></label>
+              <input type="text" id="senderName" placeholder="Contoh: Zilly Caesar Ibrahim" required />
+            </div>
+
+            <div class="form-group">
+              <label>Asal Divisi / Biro <span class="req">*</span></label>
+              <select id="division" required>
+                <option value="">-- Pilih Divisi / Biro --</option>
+                <option value="Biro Bisnis dan Kemitraan">Biro Bisnis dan Kemitraan</option>
+                <option value="Divisi Internal">Divisi Internal</option>
+                <option value="Divisi Eksternal">Divisi Eksternal</option>
+                <option value="Divisi Keilmuan dan Keprofesian">Divisi Keilmuan dan Keprofesian</option>
+                <option value="Divisi PSDM">Divisi PSDM</option>
+                <option value="Divisi Sosial dan Lingkungan">Divisi Sosial dan Lingkungan</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Email atau WhatsApp Pemohon <span class="req">*</span></label>
+              <input type="text" id="contact" placeholder="nama@apps.ipb.ac.id / 0812xxxx" required />
+              <span class="hint">Isi alamat Email agar mendapat tanda terima & notifikasi selesai otomatis.</span>
+            </div>
+
+            <div class="form-group">
+              <label>Jenis Kebutuhan Publikasi <span class="req">*</span></label>
+              <select id="needType" required>
+                <option value="">-- Pilih Jenis Konten --</option>
+                <option value="Poster / Feeds Instagram">Poster / Feeds Instagram</option>
+                <option value="Instagram Story / Pamflet">Instagram Story / Pamflet</option>
+                <option value="Reels / Video Promosi">Reels / Video Promosi</option>
+                <option value="Caption & Copywriting">Caption & Copywriting</option>
+                <option value="Dokumentasi Kegiatan">Dokumentasi Kegiatan</option>
+                <option value="Operator Live Streaming / Bumper">Operator Live Streaming / Bumper</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Judul Kegiatan / Nama Konten <span class="req">*</span></label>
+              <input type="text" id="title" placeholder="Contoh: Open Recruitment Volunteer Coastal Clean Up" required />
+            </div>
+
+            <div class="form-group">
+              <label>Target Deadline Tayang <span class="req">*</span></label>
+              <input type="date" id="deadline" onchange="checkUrgency()" required />
+              <span class="hint">Pengajuan standar minimal H-3 sebelum tanggal tayang.</span>
+            </div>
+
+            <!-- Peringatan Otomatis < H-3 -->
+            <div class="urgent-box" id="urgentBox">
+              <div class="urgent-title">⚠️ PERHATIAN: Pengajuan Kurang dari H-3 (Prioritas URGENT)</div>
+              <div class="form-group">
+                <label style="color:#FECACA">Alasan Pengajuan Mendadak <span class="req">*</span></label>
+                <input type="text" id="urgentReason" placeholder="Jelaskan alasan kenapa pengajuan dilakukan mendekati hari-H..." />
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>Tautan Brief, Teks Caption & Materi Foto/Logo (Google Drive) <span class="req">*</span></label>
+              <input type="url" id="briefLink" placeholder="https://drive.google.com/..." required />
+              <span class="hint">Pastikan akses Google Drive sudah diatur ke "Anyone with the link / Siapa saja yang memiliki link".</span>
+            </div>
+
+            <div class="form-group full">
+              <label>Catatan Tambahan untuk Tim Media Branding</label>
+              <textarea id="notes" placeholder="Tuliskan ukuran khusus, referensi warna, jam tayang spesifik, atau detail lainnya..."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <button type="submit" class="btn btn-yellow" id="btnSubmitForm">
+              <span>Kirim Pengajuan COPM</span>
+              <span>✦</span>
+            </button>
+            <button type="button" class="btn btn-outline" onclick="resetFormState()">Reset Form</button>
+          </div>
+        </form>
+
+        <!-- Bukti Tiket Setelah Submit -->
+        <div class="receipt-modal" id="receiptBox">
+          <div style="font-size: 13px; font-weight: 800; color: #F0ABFC;">✓ PENGAJUAN BERHASIL DICATAT & NOTIFIKASI TERKIRIM</div>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Simpan kode tiket di bawah ini untuk melacak progres pengerjaan oleh tim Media Branding:</p>
+          <div class="ticket-code-pill">
+            <span id="receiptCode">COPM001-231226</span>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="copyReceiptCode()">Salin</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+            <button type="button" class="btn btn-purple btn-sm" onclick="goTrackLatest()">Lihat di Pelacak Status →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LACAK STATUS & COPM KELUAR -->
+    <section class="view-section" id="viewTrack">
+      <div class="card">
+        <div class="card-header">
+          <h2>Lacak Status COPM & Arsip Hasil</h2>
+          <button class="btn btn-outline btn-sm" onclick="syncFromCloud(true)">↻ Segarkan Data</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="searchTrack" placeholder="Cari kode tiket (mis. COPM001-231226) atau judul..." oninput="renderPublicTickets()" />
+          <select id="filterDivTrack" onchange="renderPublicTickets()">
+            <option value="">Semua Divisi / Biro</option>
+            <option value="Biro Bisnis dan Kemitraan">Biro Bisnis dan Kemitraan</option>
+            <option value="Divisi Internal">Divisi Internal</option>
+            <option value="Divisi Eksternal">Divisi Eksternal</option>
+            <option value="Divisi Keilmuan dan Keprofesian">Divisi Keilmuan dan Keprofesian</option>
+            <option value="Divisi PSDM">Divisi PSDM</option>
+            <option value="Divisi Sosial dan Lingkungan">Divisi Sosial dan Lingkungan</option>
+          </select>
+          <select id="filterStatusTrack" onchange="renderPublicTickets()">
+            <option value="">Semua Status</option>
+            <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+            <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+            <option value="Tahap Revisi">Tahap Revisi</option>
+            <option value="Selesai / Terbit">Selesai / Terbit</option>
+          </select>
+        </div>
+
+        <div class="ticket-list" id="publicTicketList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DASHBOARD SEKRETARIS (TERKUNCI PIN) -->
+    <section class="view-section" id="viewAdmin">
+      <div class="card">
+        <div class="card-header">
+          <h2>Dashboard Sekretaris Media Branding</h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-sm" onclick="exportCSV()">Export CSV (LPJ)</button>
+            <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Keluar Mode Sekretaris</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" id="tabAdminQueue" onclick="switchAdminSub('queue')">Antrean & Disposisi PIC</button>
+          <button class="admin-tab" id="tabAdminSettings" onclick="switchAdminSub('settings')">Integrasi Google Sheets & PIC</button>
+        </div>
+
+        <!-- SUB-TAB A: ANTREAN & WORKLOAD -->
+        <div id="adminQueuePanel">
+          <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">WORKLOAD METER STAF MEDIA BRANDING (TUGAS AKTIF)</div>
+          <div class="workload-grid" id="workloadGrid"></div>
+
+          <div class="filter-bar">
+            <input type="text" id="searchAdmin" placeholder="Cari tiket, pengirim, atau PIC..." oninput="renderAdminTickets()" />
+            <select id="filterDivAdmin" onchange="renderAdminTickets()">
+              <option value="">Semua Divisi / Biro</option>
+              <option value="Biro Bisnis dan Kemitraan">Biro Bisnis dan Kemitraan</option>
+              <option value="Divisi Internal">Divisi Internal</option>
+              <option value="Divisi Eksternal">Divisi Eksternal</option>
+              <option value="Divisi Keilmuan dan Keprofesian">Divisi Keilmuan dan Keprofesian</option>
+              <option value="Divisi PSDM">Divisi PSDM</option>
+              <option value="Divisi Sosial dan Lingkungan">Divisi Sosial dan Lingkungan</option>
+            </select>
+            <select id="filterStatusAdmin" onchange="renderAdminTickets()">
+              <option value="">Semua Status</option>
+              <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+              <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+              <option value="Tahap Revisi">Tahap Revisi</option>
+              <option value="Selesai / Terbit">Selesai / Terbit</option>
+            </select>
+          </div>
+
+          <div class="ticket-list" id="adminTicketList"></div>
+        </div>
+
+        <!-- SUB-TAB B: PENGATURAN APPS SCRIPT & DAFTAR PIC -->
+        <div id="adminSettingsPanel" style="display: none;">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>URL Web App Google Apps Script (Sinkronisasi Sheets + Email Otomatis)</label>
+              <input type="url" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+              <span class="hint">Tempel URL hasil Deploy dari file <code>apps-script-backend.js</code> di Google Sheets.</span>
+            </div>
+
+            <div class="form-group">
+              <label>Email Penerima Notifikasi COPM Masuk</label>
+              <input type="email" id="cfgSecEmail" placeholder="zillycaesar@apps.ipb.ac.id" />
+            </div>
+
+            <div class="form-group">
+              <label>PIN Akses Dashboard Sekretaris</label>
+              <input type="text" id="cfgAdminPin" placeholder="2026" maxlength="10" />
+            </div>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-yellow btn-sm" onclick="saveSettings()">Simpan Konfigurasi</button>
+            <button class="btn btn-outline btn-sm" onclick="syncFromCloud(true)">Uji Koneksi & Tarik Data Sheets</button>
+          </div>
+
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 22px 0;">
+
+          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px;">Daftar Staf PIC Media Branding (Untuk Tombol Reminder WA)</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 12px;">
+            <input type="text" id="newPicName" placeholder="Nama Staf PIC (mis. Zilly)" />
+            <input type="text" id="newPicPhone" placeholder="No. WhatsApp (mis. 6285156198048)" />
+            <button class="btn btn-purple btn-sm" onclick="addPic()">+ Tambah PIC</button>
+          </div>
+          <div id="picManageList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PIN SEKRETARIS -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box">
+      <h3 style="font-size: 16px; font-weight: 800; color: var(--yellow);">🔒 Akses Sekretaris Media Branding</h3>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">Masukkan PIN untuk mengelola disposisi PIC, status tiket, dan arsip COPM Keluar. (PIN default: <strong>2026</strong>)</p>
+      <div class="form-group" style="margin-top: 14px;">
+        <input type="password" id="pinInput" placeholder="Masukkan PIN..." onkeydown="if(event.key==='Enter') verifyPin()" />
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="closePinModal()">Batal</button>
+        <button class="btn btn-yellow btn-sm" onclick="verifyPin()">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Tersimpan!</div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI DEFAULT (BISA DIUBAH LANGSUNG DARI MENU PENGATURAN WEB)
+    // =========================================================================
+    const DEFAULT_CONFIG = {
+      scriptUrl: "", // Isi dengan URL Web App Google Apps Script jika ingin hardcode saat deploy
+      secretaryEmail: "zillycaesar@apps.ipb.ac.id",
+      adminPin: "2026"
+    };
+
+    const DEFAULT_PICS = [
+      { name: "Zilly (Sekretaris)", phone: "6285156198048" },
+      { name: "Staf Desain 1", phone: "6281200000001" },
+      { name: "Staf Video & Reels", phone: "6281200000002" },
+      { name: "Staf Dokumentasi", phone: "6281200000003" }
+    ];
+
+    const SAMPLE_TICKETS = [
+      {
+        ticketId: "COPM001-231226",
+        createdAt: "2026-12-23 09:15",
+        senderName: "Nadia Putri",
+        division: "Divisi Keilmuan dan Keprofesian",
+        contact: "nadia@apps.ipb.ac.id",
+        needType: "Poster / Feeds Instagram",
+        title: "Webinar Nasional Riset Akustik & Instrumentasi Kelautan",
+        deadline: "2026-12-29",
+        priority: "Normal",
+        briefLink: "https://drive.google.com",
+        urgentReason: "-",
+        status: "Sedang Dikerjakan",
+        pic: "Staf Desain 1",
+        notes: "Gunakan palet hitam-kuning-ungu, logo sponsor terlampir di folder Drive.",
+        outputLink: "",
+        archiveName: ""
+      },
+      {
+        ticketId: "COPM002-231226",
+        createdAt: "2026-12-23 13:40",
+        senderName: "Raka Pratama",
+        division: "Divisi Sosial dan Lingkungan",
+        contact: "081298765432",
+        needType: "Reels / Video Promosi",
+        title: "Aftermovie Aksi Transplantasi Terumbu Karang",
+        deadline: "2026-12-25",
+        priority: "URGENT",
+        briefLink: "https://drive.google.com",
+        urgentReason: "Perubahan jadwal rilis dari pihak mitra eksternal",
+        status: "Selesai / Terbit",
+        pic: "Staf Video & Reels",
+        notes: "Durasi 45 detik rasio 9:16 siap tayang.",
+        outputLink: "https://drive.google.com",
+        archiveName: "20261225_DIVISI-SOSIAL-DAN-LINGKUNGAN_AFTERMOVIE-AKSI-TRANSPLANTASI_STAF-VIDEO"
+      }
+    ];
+
+    // State Management
+    let config = JSON.parse(localStorage.getItem("copm_config")) || DEFAULT_CONFIG;
+    let pics = JSON.parse(localStorage.getItem("copm_pics")) || DEFAULT_PICS;
+    let tickets = JSON.parse(localStorage.getItem("copm_tickets")) || SAMPLE_TICKETS;
+    let isAdminUnlocked = sessionStorage.getItem("copm_admin") === "1";
+    let latestTicketId = "";
+
+    // Init
+    window.addEventListener("DOMContentLoaded", () => {
+      updateSyncIndicator();
+      refreshAllUI();
+      if (config.scriptUrl) {
+        syncFromCloud(false);
+      }
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function updateSyncIndicator() {
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncText");
+      if (config.scriptUrl && config.scriptUrl.startsWith("https://")) {
+        dot.classList.add("online");
+        txt.textContent = "Google Sheets Aktif";
+      } else {
+        dot.classList.remove("online");
+        txt.textContent = "Mode Lokal (Belum Link Sheets)";
+      }
+    }
+
+    function formatDDMMYY(dateObj) {
+      const dd = String(dateObj.getDate()).padStart(2, "0");
+      const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const yy = String(dateObj.getFullYear()).slice(-2);
+      return dd + mm + yy;
+    }
+
+    function generateLocalTicketId() {
+      const nextNum = tickets.length + 1;
+      const padded = String(nextNum).padStart(3, "0");
+      return `COPM${padded}-${formatDDMMYY(new Date())}`;
+    }
+
+    function checkUrgency() {
+      const val = document.getElementById("deadline").value;
+      const box = document.getElementById("urgentBox");
+      const reasonInput = document.getElementById("urgentReason");
+      if (!val) {
+        box.classList.remove("show");
+        reasonInput.required = false;
+        return false;
+      }
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(val + "T00:00:00");
+      const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      if (diffDays < 3) {
+        box.classList.add("show");
+        reasonInput.required = true;
+        return true;
+      } else {
+        box.classList.remove("show");
+        reasonInput.required = false;
+        return false;
+      }
+    }
+
+    // Submit Form
+    async function submitCopmForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitForm");
+      btn.disabled = true;
+      btn.innerHTML = "<span>Mengirim & Mencatat Tiket...</span>";
+
+      const isUrgent = checkUrgency();
+      const now = new Date();
+      const createdAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+
+      const newTicket = {
+        action: "create",
+        ticketId: generateLocalTicketId(),
+        createdAt,
+        senderName: document.getElementById("senderName").value.trim(),
+        division: document.getElementById("division").value,
+        contact: document.getElementById("contact").value.trim(),
+        needType: document.getElementById("needType").value,
+        title: document.getElementById("title").value.trim(),
+        deadline: document.getElementById("deadline").value,
+        priority: isUrgent ? "URGENT" : "Normal",
+        briefLink: document.getElementById("briefLink").value.trim(),
+        urgentReason: isUrgent ? document.getElementById("urgentReason").value.trim() : "-",
+        status: "Menunggu Verifikasi",
+        pic: "Belum Ditentukan",
+        notes: document.getElementById("notes").value.trim(),
+        outputLink: "",
+        archiveName: "",
+        secretaryEmail: config.secretaryEmail
+      };
+
+      // Kirim ke Google Apps Script jika URL sudah terpasang
+      if (config.scriptUrl && config.scriptUrl.startsWith("https://")) {
+        try {
+          const res = await fetch(config.scriptUrl, {
+            method: "POST",
+            body: JSON.stringify(newTicket)
+          });
+          const json = await res.json();
+          if (json && json.ticketId) {
+            newTicket.ticketId = json.ticketId;
+          }
+          showToast("Tersimpan ke Google Sheets & Email Terkirim!");
+        } catch (err) {
+          showToast("Tersimpan lokal (cek izin deployment Apps Script).");
+        }
+      } else {
+        showToast("Tiket dibuat! Hubungkan Google Sheets untuk email otomatis.");
+      }
+
+      tickets.unshift(newTicket);
+      localStorage.setItem("copm_tickets", JSON.stringify(tickets));
+
+      latestTicketId = newTicket.ticketId;
+      document.getElementById("receiptCode").textContent = newTicket.ticketId;
+      document.getElementById("receiptBox").classList.add("show");
+      document.getElementById("copmForm").reset();
+      document.getElementById("urgentBox").classList.remove("show");
+
+      btn.disabled = false;
+      btn.innerHTML = "<span>Kirim Pengajuan COPM</span><span>✦</span>";
+      refreshAllUI();
+    }
+
+    function resetFormState() {
+      document.getElementById("copmForm").reset();
+      document.getElementById("urgentBox").classList.remove("show");
+      document.getElementById("receiptBox").classList.remove("show");
+    }
+
+    function copyReceiptCode() {
+      navigator.clipboard.writeText(latestTicketId);
+      showToast("Kode tiket " + latestTicketId + " disalin!");
+    }
+
+    function goTrackLatest() {
+      switchMainView("track");
+      document.getElementById("searchTrack").value = latestTicketId;
+      renderPublicTickets();
+    }
+
+    // Sync GET from Google Sheets
+    async function syncFromCloud(notify = true) {
+      if (!config.scriptUrl || !config.scriptUrl.startsWith("https://")) {
+        if (notify) showToast("URL Google Apps Script belum diatur di menu Sekretaris.");
+        return;
+      }
+      try {
+        const res = await fetch(config.scriptUrl);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.items)) {
+          tickets = data.items;
+          localStorage.setItem("copm_tickets", JSON.stringify(tickets));
+          refreshAllUI();
+          if (notify) showToast("Data berhasil disinkronkan dari Google Sheets!");
+        }
+      } catch (err) {
+        if (notify) showToast("Gagal menarik data dari Google Sheets.");
+      }
+    }
+
+    // Navigation
+    function switchMainView(view) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      const btnForm = document.getElementById("btnTabForm");
+      const btnTrack = document.getElementById("btnTabTrack");
+      const btnAdmin = document.getElementById("btnAdminNav");
+
+      btnForm.className = "action-btn";
+      btnTrack.className = "action-btn";
+      btnAdmin.classList.remove("active");
+
+      if (view === "form") {
+        document.getElementById("viewForm").classList.add("active");
+        btnForm.classList.add("active-yellow");
+      } else if (view === "track") {
+        document.getElementById("viewTrack").classList.add("active");
+        btnTrack.classList.add("active-purple");
+        renderPublicTickets();
+      } else if (view === "admin") {
+        document.getElementById("viewAdmin").classList.add("active");
+        btnAdmin.classList.add("active");
+        renderAdminTickets();
+        renderWorkload();
+        renderSettingsForm();
+      }
+    }
+
+    // Admin Auth
+    function handleAdminClick() {
+      if (isAdminUnlocked) {
+        switchMainView("admin");
+      } else {
+        document.getElementById("pinModal").classList.add("show");
+        document.getElementById("pinInput").focus();
+      }
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.remove("show");
+      document.getElementById("pinInput").value = "";
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === String(config.adminPin)) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem("copm_admin", "1");
+        closePinModal();
+        switchMainView("admin");
+        showToast("Berhasil masuk ke Dashboard Sekretaris.");
+      } else {
+        showToast("PIN salah! Coba lagi.");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem("copm_admin");
+      switchMainView("form");
+      showToast("Keluar dari Mode Sekretaris.");
+    }
+
+    function switchAdminSub(sub) {
+      document.getElementById("tabAdminQueue").classList.toggle("active", sub === "queue");
+      document.getElementById("tabAdminSettings").classList.toggle("active", sub === "settings");
+      document.getElementById("adminQueuePanel").style.display = sub === "queue" ? "block" : "none";
+      document.getElementById("adminSettingsPanel").style.display = sub === "settings" ? "block" : "none";
+    }
+
+    // UI Renderers
+    function refreshAllUI() {
+      document.getElementById("statTotal").textContent = tickets.length;
+      document.getElementById("statActive").textContent = tickets.filter(t => t.status !== "Selesai / Terbit").length;
+      document.getElementById("statDone").textContent = tickets.filter(t => t.status === "Selesai / Terbit").length;
+      document.getElementById("statUrgent").textContent = tickets.filter(t => t.priority === "URGENT" && t.status !== "Selesai / Terbit").length;
+      renderPublicTickets();
+      if (isAdminUnlocked) {
+        renderAdminTickets();
+        renderWorkload();
+      }
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === "Sedang Dikerjakan") return "st-work";
+      if (status === "Tahap Revisi") return "st-rev";
+      if (status === "Selesai / Terbit") return "st-done";
+      return "st-wait";
+    }
+
+    function buildStepperHTML(status) {
+      const steps = ["Menunggu Verifikasi", "Sedang Dikerjakan", "Tahap Revisi", "Selesai / Terbit"];
+      const idx = steps.indexOf(status);
+      return `<div class="stepper">
+        ${steps.map((s, i) => {
+          let cls = "step";
+          if (i < idx || (idx === 3 && i === 3)) cls += " done";
+          else if (i === idx) cls += " current";
+          return `<div class="${cls}">${i + 1}. ${s}</div>`;
+        }).join("")}
+      </div>`;
+    }
+
+    function renderPublicTickets() {
+      const q = document.getElementById("searchTrack").value.toLowerCase();
+      const divF = document.getElementById("filterDivTrack").value;
+      const stF = document.getElementById("filterStatusTrack").value;
+      const container = document.getElementById("publicTicketList");
+
+      const filtered = tickets.filter(t => {
+        const matchQ = !q || t.ticketId.toLowerCase().includes(q) || t.title.toLowerCase().includes(q) || t.senderName.toLowerCase().includes(q);
+        const matchD = !divF || t.division === divF;
+        const matchS = !stF || t.status === stF;
+        return matchQ && matchD && matchS;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div style="text-align:center; padding: 28px; color: var(--text-muted); font-size: 13px;">Tidak ada tiket COPM yang sesuai dengan filter pencarian.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => `
+        <div class="ticket-item">
+          <div class="ticket-top">
+            <div class="badge-row">
+              <span class="code-tag">${t.ticketId}</span>
+              <span class="div-tag">${t.division}</span>
+              ${t.priority === "URGENT" ? `<span class="urgent-tag">URGENT &lt; H-3</span>` : ""}
+            </div>
+            <span class="status-pill ${getStatusBadgeClass(t.status)}">${t.status}</span>
+          </div>
+          <div class="ticket-title">${t.title}</div>
+          <div class="ticket-meta">
+            <span>👤 Pemohon: <strong>${t.senderName}</strong></span>
+            <span>🎨 Jenis: <strong>${t.needType}</strong></span>
+            <span>📅 Deadline: <strong style="color:var(--yellow)">${t.deadline}</strong></span>
+            <span>🛠️ PIC: <strong>${t.pic || "Belum Ditentukan"}</strong></span>
+          </div>
+          ${buildStepperHTML(t.status)}
+          ${t.notes ? `<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">💬 Catatan: ${t.notes}</div>` : ""}
+          ${t.outputLink ? `
+            <div class="output-banner">
+              <div>
+                <strong style="color:#86EFAC;">✓ COPM Keluar Tersedia</strong>
+                <div style="font-size:11px; color:var(--text-muted); font-family:'JetBrains Mono', monospace;">Arsip: ${t.archiveName || "-"}</div>
+              </div>
+              <a href="${t.outputLink}" target="_blank" class="btn btn-yellow btn-sm">Buka Hasil Publikasi ↗</a>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderWorkload() {
+      const grid = document.getElementById("workloadGrid");
+      const maxLoad = 5;
+      grid.innerHTML = pics.map(p => {
+        const activeCount = tickets.filter(t => t.pic === p.name && t.status !== "Selesai / Terbit").length;
+        const pct = Math.min(100, Math.round((activeCount / maxLoad) * 100));
+        return `
+          <div class="pic-card">
+            <div class="pic-name">${p.name}</div>
+            <div class="pic-count">${activeCount} Tugas Aktif</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildArchiveName(t, picName) {
+      const cleanDate = (t.deadline || "").replaceAll("-", "");
+      const cleanDiv = (t.division || "").toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const cleanTitle = (t.title || "").toUpperCase().replace(/[^A-Z0-9]+/g, "-").split("-").slice(0, 3).join("-");
+      const cleanPic = (picName || "PIC").toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "");
+      return `${cleanDate}_${cleanDiv}_${cleanTitle}_${cleanPic}`;
+    }
+
+    function renderAdminTickets() {
+      const q = document.getElementById("searchAdmin").value.toLowerCase();
+      const divF = document.getElementById("filterDivAdmin").value;
+      const stF = document.getElementById("filterStatusAdmin").value;
+      const container = document.getElementById("adminTicketList");
+
+      const filtered = tickets.filter(t => {
+        const matchQ = !q || t.ticketId.toLowerCase().includes(q) || t.title.toLowerCase().includes(q) || (t.pic || "").toLowerCase().includes(q);
+        const matchD = !divF || t.division === divF;
+        const matchS = !stF || t.status === stF;
+        return matchQ && matchD && matchS;
+      });
+
+      container.innerHTML = filtered.map(t => {
+        const picOptions = [`<option value="Belum Ditentukan" ${t.pic === "Belum Ditentukan" ? "selected" : ""}>-- Pilih PIC --</option>`]
+          .concat(pics.map(p => `<option value="${p.name}" ${t.pic === p.name ? "selected" : ""}>${p.name}</option>`)).join("");
+
+        return `
+          <div class="ticket-item">
+            <div class="ticket-top">
+              <div class="badge-row">
+                <span class="code-tag">${t.ticketId}</span>
+                <span class="div-tag">${t.division}</span>
+                ${t.priority === "URGENT" ? `<span class="urgent-tag">URGENT</span>` : ""}
+              </div>
+              <span class="status-pill ${getStatusBadgeClass(t.status)}">${t.status}</span>
+            </div>
+            <div class="ticket-title">${t.title}</div>
+            <div class="ticket-meta">
+              <span>👤 ${t.senderName} (${t.contact})</span>
+              <span>🎨 ${t.needType}</span>
+              <span>📅 Deadline: <strong style="color:var(--yellow)">${t.deadline}</strong></span>
+              <span>🔗 <a href="${t.briefLink}" target="_blank" style="color:#F0ABFC;">Buka Brief ↗</a></span>
+            </div>
+            ${t.priority === "URGENT" ? `<div style="font-size:11.5px; color:#FCA5A5; margin-bottom:8px;">⚠️ Alasan Mendesak: ${t.urgentReason}</div>` : ""}
+
+            <div class="admin-controls">
+              <div class="form-group">
+                <label>Status Pengerjaan</label>
+                <select id="admStatus_${t.ticketId}">
+                  <option value="Menunggu Verifikasi" ${t.status === "Menunggu Verifikasi" ? "selected" : ""}>Menunggu Verifikasi</option>
+                  <option value="Sedang Dikerjakan" ${t.status === "Sedang Dikerjakan" ? "selected" : ""}>Sedang Dikerjakan</option>
+                  <option value="Tahap Revisi" ${t.status === "Tahap Revisi" ? "selected" : ""}>Tahap Revisi</option>
+                  <option value="Selesai / Terbit" ${t.status === "Selesai / Terbit" ? "selected" : ""}>Selesai / Terbit</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Disposisi PIC Media Branding</label>
+                <select id="admPic_${t.ticketId}">${picOptions}</select>
+              </div>
+
+              <div class="form-group">
+                <label>Link Hasil (COPM Keluar)</label>
+                <input type="url" id="admOut_${t.ticketId}" value="${t.outputLink || ""}" placeholder="https://drive.google.com/..." />
+              </div>
+
+              <div class="form-group full">
+                <label>Catatan / Arahan Revisi Sekretaris</label>
+                <input type="text" id="admNotes_${t.ticketId}" value="${t.notes || ""}" placeholder="Catatan progres atau instruksi revisi..." />
+              </div>
+            </div>
+
+            <div class="admin-actions-row">
+              <button type="button" class="btn btn-yellow btn-sm" onclick="saveTicketUpdate('${t.ticketId}')">💾 Simpan Perubahan</button>
+              <button type="button" class="btn btn-wa btn-sm" onclick="sendWaReminder('${t.ticketId}')">📲 Kirim WA Reminder ke PIC</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function saveTicketUpdate(ticketId) {
+      const idx = tickets.findIndex(t => t.ticketId === ticketId);
+      if (idx === -1) return;
+
+      const newStatus = document.getElementById(`admStatus_${ticketId}`).value;
+      const newPic = document.getElementById(`admPic_${ticketId}`).value;
+      const newOut = document.getElementById(`admOut_${ticketId}`).value.trim();
+      const newNotes = document.getElementById(`admNotes_${ticketId}`).value.trim();
+      const archiveName = newOut ? buildArchiveName(tickets[idx], newPic) : "";
+
+      tickets[idx].status = newStatus;
+      tickets[idx].pic = newPic;
+      tickets[idx].outputLink = newOut;
+      tickets[idx].notes = newNotes;
+      tickets[idx].archiveName = archiveName;
+
+      localStorage.setItem("copm_tickets", JSON.stringify(tickets));
+      refreshAllUI();
+
+      if (config.scriptUrl && config.scriptUrl.startsWith("https://")) {
+        try {
+          await fetch(config.scriptUrl, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "update",
+              ticketId,
+              status: newStatus,
+              pic: newPic,
+              outputLink: newOut,
+              notes: newNotes,
+              archiveName
+            })
+          });
+          showToast("Perubahan disinkronkan ke Google Sheets!");
+        } catch (e) {
+          showToast("Tersimpan lokal (gagal sinkronisasi Sheets).");
+        }
+      } else {
+        showToast("Status & arsip COPM berhasil diperbarui!");
+      }
+    }
+
+    function sendWaReminder(ticketId) {
+      const t = tickets.find(item => item.ticketId === ticketId);
+      if (!t) return;
+      const selectedPicName = document.getElementById(`admPic_${ticketId}`)?.value || t.pic;
+      const picObj = pics.find(p => p.name === selectedPicName);
+
+      if (!picObj || !picObj.phone) {
+        showToast("Pilih PIC yang memiliki nomor WhatsApp terlebih dahulu!");
+        return;
+      }
+
+      const phone = picObj.phone.replace(/[^0-9]/g, "");
+      const msg = [
+        `Halo *${picObj.name}*, ada penugasan/reminder *COPM Media Branding* nih:`,
+        ``,
+        `• *Kode Tiket:* ${t.ticketId}`,
+        `• *Divisi:* ${t.division}`,
+        `• *Jenis:* ${t.needType}`,
+        `• *Judul:* ${t.title}`,
+        `• *Deadline Tayang:* ${t.deadline} ${t.priority === "URGENT" ? "(⚠️ URGENT < H-3)" : ""}`,
+        `• *Link Brief:* ${t.briefLink}`,
+        t.notes ? `• *Catatan:* ${t.notes}` : ``,
+        ``,
+        `Mohon konfirmasi & update progresnya ya. Terima kasih!`
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // Settings & PIC Management
+    function renderSettingsForm() {
+      document.getElementById("cfgScriptUrl").value = config.scriptUrl || "";
+      document.getElementById("cfgSecEmail").value = config.secretaryEmail || "";
+      document.getElementById("cfgAdminPin").value = config.adminPin || "2026";
+      renderPicManager();
+    }
+
+    function saveSettings() {
+      config.scriptUrl = document.getElementById("cfgScriptUrl").value.trim();
+      config.secretaryEmail = document.getElementById("cfgSecEmail").value.trim();
+      config.adminPin = document.getElementById("cfgAdminPin").value.trim() || "2026";
+      localStorage.setItem("copm_config", JSON.stringify(config));
+      updateSyncIndicator();
+      showToast("Pengaturan berhasil disimpan!");
+    }
+
+    function renderPicManager() {
+      const list = document.getElementById("picManageList");
+      list.innerHTML = pics.map((p, i) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface-input); border:1px solid var(--border); padding:9px 12px; border-radius:8px; font-size:13px;">
+          <div><strong>${p.name}</strong> <span style="color:var(--text-muted); margin-left:8px;">+${p.phone}</span></div>
+          <button type="button" class="btn btn-outline btn-sm" style="color:#F87171; border-color:rgba(248,113,113,0.3);" onclick="removePic(${i})">Hapus</button>
+        </div>
+      `).join("");
+    }
+
+    function addPic() {
+      const name = document.getElementById("newPicName").value.trim();
+      let phone = document.getElementById("newPicPhone").value.trim().replace(/[^0-9]/g, "");
+      if (!name || !phone) {
+        showToast("Isi nama dan nomor WhatsApp PIC!");
+        return;
+      }
+      if (phone.startsWith("0")) phone = "62" + phone.slice(1);
+      pics.push({ name, phone });
+      localStorage.setItem("copm_pics", JSON.stringify(pics));
+      document.getElementById("newPicName").value = "";
+      document.getElementById("newPicPhone").value = "";
+      renderPicManager();
+      renderWorkload();
+      showToast("PIC ditambahkan!");
+    }
+
+    function removePic(index) {
+      pics.splice(index, 1);
+      localStorage.setItem("copm_pics", JSON.stringify(pics));
+      renderPicManager();
+      renderWorkload();
+      showToast("PIC dihapus.");
+    }
+
+    // Export CSV
+    function exportCSV() {
+      const headers = ["Kode Tiket","Waktu Masuk","Nama Pengirim","Divisi","Kontak","Jenis","Judul","Deadline","Prioritas","Status","PIC","Link Brief","Link Hasil","Kode Arsip"];
+      const rows = tickets.map(t => [
+        t.ticketId, t.createdAt, t.senderName, t.division, t.contact, t.needType,
+        t.title, t.deadline, t.priority, t.status, t.pic, t.briefLink, t.outputLink, t.archiveName
+      ].map(v => `"${String(v || "").replaceAll('"', '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rekap_COPM_MediaBranding_${formatDDMMYY(new Date())}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+
+<dialog class="cmd" id="cmd" aria-label="Pencarian cepat">
+  <input id="cmdInput" placeholder="Cari tiket atau menu..." autocomplete="off">
+  <div class="cmd-list" id="cmdList"></div>
+</dialog>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const form = $("copmForm");
+
+  // Chip pengganti dropdown
+  function chips(select, host, skipEmpty) {
+    const wrap = el("div", "chips");
+    const sync = () => [...wrap.children].forEach(c => c.setAttribute("aria-pressed", c.dataset.v === select.value));
+    [...select.options].filter(o => !skipEmpty || o.value).forEach(o => {
+      const b = el("button", "chip", o.textContent); b.type = "button"; b.dataset.v = o.value;
+      b.onclick = () => { select.value = o.value; select.dispatchEvent(new Event("change", { bubbles: true })); };
+      wrap.append(b);
+    });
+    host(wrap); select.addEventListener("change", sync); sync();
+    return sync;
+  }
+  const need = $("needType");
+  need.parentElement.classList.add("full"); need.parentElement.style.position = "relative";
+  const syncNeed = chips(need, w => need.before(w), true);
+  need.classList.add("native-hidden"); need.tabIndex = -1;
+  const status = $("filterStatusTrack");
+  chips(status, w => status.closest(".filter-bar").after(w));
+  status.style.display = "none";
+  status.closest(".filter-bar").style.gridTemplateColumns = window.matchMedia("(max-width:700px)").matches ? "1fr" : "1.5fr 1fr";
+
+  // Pilihan cepat deadline
+  const quick = el("div", "chips");
+  [3, 7, 14].forEach(n => {
+    const b = el("button", "chip", n + " hari lagi"); b.type = "button";
+    b.onclick = () => {
+      const d = new Date(); d.setDate(d.getDate() + n);
+      $("deadline").value = [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-");
+      checkUrgency(); update();
+    };
+    quick.append(b);
+  });
+  $("deadline").after(quick);
+
+  // Progres isian + simpan draf otomatis
+  const prog = el("div", "progress");
+  prog.innerHTML = '<span></span><div class="bar-track"><div class="bar-fill"></div></div>';
+  form.prepend(prog);
+  const fields = [...form.querySelectorAll("input,select,textarea")];
+  function update(save = true) {
+    const req = fields.filter(f => f.required), done = req.filter(f => f.value.trim()).length;
+    prog.firstChild.textContent = done + " dari " + req.length + " isian wajib";
+    prog.querySelector(".bar-fill").style.width = (req.length ? done / req.length * 100 : 0) + "%";
+    if (save) try { localStorage.setItem("copm_draft", JSON.stringify(Object.fromEntries(fields.map(f => [f.id, f.value])))); } catch (e) {}
+  }
+  try {
+    const d = JSON.parse(localStorage.getItem("copm_draft")) || {};
+    fields.forEach(f => { if (d[f.id]) f.value = d[f.id]; });
+  } catch (e) {}
+  checkUrgency(); syncNeed(); update(false);
+  form.addEventListener("input", () => update());
+  form.addEventListener("change", () => update());
+  form.addEventListener("reset", () => setTimeout(() => {
+    try { localStorage.removeItem("copm_draft"); } catch (e) {}
+    $("urgentReason").required = false; syncNeed(); update(false);
+  }));
+
+  // Hitung mundur deadline di kartu tiket
+  function decorate(list) {
+    list.querySelectorAll(".ticket-item").forEach(card => {
+      if (card.querySelector(".due, .st-done")) return;
+      const strong = [...card.querySelectorAll(".ticket-meta span")].find(s => s.textContent.includes("Deadline"))?.querySelector("strong");
+      if (!strong) return;
+      const today = new Date(); today.setHours(0,0,0,0);
+      const days = Math.round((new Date(strong.textContent + "T00:00:00") - today) / 864e5);
+      if (isNaN(days)) return;
+      strong.after(el("span", days < 0 ? "due late" : "due", days < 0 ? "Lewat " + -days + " hari" : days === 0 ? "Hari ini" : days + " hari lagi"));
+    });
+  }
+  ["publicTicketList", "adminTicketList"].forEach(id => {
+    const list = $(id);
+    new MutationObserver(() => decorate(list)).observe(list, { childList: true });
+    decorate(list);
+    list.addEventListener("click", e => {
+      const tag = e.target.closest(".code-tag");
+      if (tag) navigator.clipboard.writeText(tag.textContent).then(() => showToast("Kode " + tag.textContent + " disalin"));
+    });
+  });
+
+  // Palet perintah (Ctrl/Cmd + K)
+  const cmd = $("cmd"), input = $("cmdInput"), out = $("cmdList");
+  function render() {
+    const q = input.value.toLowerCase();
+    const items = [
+      ["Ajukan permintaan baru", () => switchMainView("form")],
+      ["Lacak status dan hasil", () => switchMainView("track")],
+      ["Dashboard Sekretaris", handleAdminClick],
+      ...tickets.map(t => [t.ticketId + " · " + t.title, () => {
+        switchMainView("track"); $("searchTrack").value = t.ticketId;
+        status.value = ""; status.dispatchEvent(new Event("change")); $("filterDivTrack").value = ""; renderPublicTickets();
+        $("viewTrack").scrollIntoView({ behavior: "smooth" });
+      }])
+    ].filter(i => i[0].toLowerCase().includes(q)).slice(0, 8);
+    out.replaceChildren(...items.map(([label, run]) => {
+      const b = el("button", "cmd-item", label); b.type = "button";
+      b.onclick = () => { cmd.close(); run(); };
+      return b;
+    }));
+  }
+  const open = () => { if (cmd.open) return; input.value = ""; render(); cmd.showModal(); };
+  const trigger = el("button", "btn-admin-toggle", "Cari  Ctrl K");
+  trigger.id = "btnCmd"; trigger.type = "button"; trigger.onclick = open;
+  document.querySelector(".nav-actions").prepend(trigger);
+  input.oninput = render;
+  input.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); out.firstChild?.click(); } };
+  cmd.onclick = e => { if (e.target === cmd) cmd.close(); };
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open(); }
+    if (e.key === "Escape" && $("pinModal").classList.contains("show")) closePinModal();
+  });
+})();
+</script>
+</body>
+</html>
