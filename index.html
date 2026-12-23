@@ -2112,5 +2112,22 @@ body::before,body::after,.eyebrow{display:none}
   new MutationObserver(swap).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+  <style>
+  .toast { pointer-events: none; }
+  .toast:not(.show) { visibility: hidden; }
+  .view-section { scroll-margin-top: 70px; }
+  @media (max-width:700px) {
+    .action-btn { min-height: 52px; touch-action: manipulation; }
+    .act-title { font-size: 13px; }
+  }
+</style>
+<script>
+  [["btnTabForm", "viewForm"], ["btnTabTrack", "viewTrack"]].forEach(([btn, view]) => {
+    document.getElementById(btn).addEventListener("click", () => {
+      if (matchMedia("(max-width:700px)").matches)
+        document.getElementById(view).scrollIntoView({ behavior: "smooth" });
+    });
+  });
+</script>
 </body>
 </html>
