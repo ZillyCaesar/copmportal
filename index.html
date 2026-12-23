@@ -2043,5 +2043,74 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
   });
 })();
 </script>
+  <!-- Tempel seluruh isi file ini tepat sebelum </body> -->
+<style>
+.i{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root{--bg-grad:#0f0e13;--surface-1:#17161d;--surface-2:#201e28;--purple-grad:#8b1e96;--radius-lg:16px;--radius-md:10px;--radius-sm:8px;--shadow-card:none}
+body::before,body::after,.eyebrow{display:none}
+.brand-logo{box-shadow:none;border:0}
+.brand-text h1 span{color:inherit}
+.hero-title{font-size:clamp(28px,4.4vw,40px)}
+.stat-box .num,.stat-box.purple .num,.stat-box.green .num{font-family:inherit;color:var(--text-main);font-size:28px}
+.stat-box.red .num{font-family:inherit;font-size:28px}
+.action-btn.active-yellow,.action-btn.active-purple{box-shadow:none}
+.act-icon .i{width:22px;height:22px}
+.ticket-meta .i,.urgent-title .i{margin-right:6px}
+.receipt-modal{background:var(--surface-2)}
+.view-section{animation:none}
+</style>
+<script>
+(() => {
+  const P = {
+    send:'M22 2 11 13M22 2l-7 20-4-9-9-4z',
+    search:'M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0M21 21l-4.3-4.3',
+    lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+    user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21c0-4 4-6 8-6s8 2 8 6',
+    image:'M3 3h18v18H3zM21 15l-5-5L5 21M9 9h.01',
+    cal:'M3 5h18v16H3zM16 3v4M8 3v4M3 11h18',
+    pen:'M16 3l5 5L8 21H3v-5z',
+    link:'M14 4h6v6M20 4l-9 9M19 14v5H5V5h5',
+    alert:'M12 3 2 20h20zM12 10v4M12 17h.01',
+    check:'M4 12l5 5L20 6',
+    refresh:'M20 11a8 8 0 1 0-2 6M20 4v7h-7',
+    mail:'M3 5h18v14H3zM3 7l9 6 9-6',
+    chat:'M21 12a8 8 0 0 1-12 7l-5 2 2-5a8 8 0 1 1 15-4z',
+    save:'M5 3h11l5 5v13H3V3zM7 3v6h8M7 21v-7h10v7'
+  };
+  const E = {'🔒':'lock','👤':'user','🎨':'image','📅':'cal','🛠':'pen','🔗':'link','↗':'link','⚠':'alert','✓':'check','↻':'refresh','✉':'mail','💬':'chat','📲':'chat','💾':'save','✦':'send','→':'send','⌕':'search'};
+  const re = new RegExp('(' + Object.keys(E).join('|') + ')\\uFE0F?', 'u');
+  const icon = n => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('class', 'i'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<path d="' + P[n] + '"/>';
+    return s;
+  };
+  function swap() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(node => {
+      if (node.parentElement.closest('script,style,option,textarea')) return;
+      let t = node, m;
+      while (t && (m = t.data.match(re))) {
+        const rest = t.splitText(m.index);
+        rest.data = rest.data.slice(m[0].length);
+        rest.before(icon(E[m[1]]));
+        t = rest;
+      }
+    });
+  }
+  const set = (q, text) => { const e = document.querySelector(q); if (e) e.textContent = text; };
+  set('.brand-text h1', 'Portal COPM');
+  set('.brand-text p', 'Media Branding Himpunan');
+  set('.hero-title', 'Butuh publikasi buat kegiatanmu?');
+  set('.hero-sub', 'Kirim permintaan desain, video, atau dokumentasi ke Media Branding. Progresnya bisa kamu cek kapan saja.');
+  set('#btnTabForm .act-title', 'Ajukan permintaan');
+  set('#btnTabForm .act-desc', 'Isi brief, lalu simpan kode tiketnya');
+  set('#btnTabTrack .act-title', 'Cek status');
+  set('#btnTabTrack .act-desc', 'Lihat progres dan ambil hasilnya');
+  swap();
+  new MutationObserver(swap).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
