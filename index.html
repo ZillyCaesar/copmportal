@@ -806,6 +806,19 @@
       margin-top: 12px;
     }
 
+    .email-auto-note {
+      grid-column: 1 / -1;
+      font-size: 11.5px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86EFAC;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     /* PIN Modal */
     .modal-backdrop {
       position: fixed;
@@ -1034,9 +1047,15 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
             </div>
 
             <div class="form-group">
-              <label>Email atau WhatsApp Pemohon <span class="req">*</span></label>
-              <input type="text" id="contact" placeholder="nama@apps.ipb.ac.id / 0812xxxx" required />
-              <span class="hint">Isi alamat Email agar mendapat tanda terima & notifikasi selesai otomatis.</span>
+              <label>Email Pemohon (Untuk Tanda Terima & Link Hasil) <span class="req">*</span></label>
+              <input type="email" id="senderEmail" placeholder="nama@apps.ipb.ac.id" required />
+              <span class="hint">Link hasil otomatis dikirim ke email ini saat selesai.</span>
+            </div>
+
+            <div class="form-group">
+              <label>No. WhatsApp Pemohon <span class="req">*</span></label>
+              <input type="tel" id="senderPhone" placeholder="0812xxxxxxxx" required />
+              <span class="hint">Untuk koordinasi cepat jika ada revisi brief.</span>
             </div>
 
             <div class="form-group">
@@ -1263,7 +1282,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
         createdAt: "2026-12-23 09:15",
         senderName: "Nadia Putri",
         division: "Divisi Keilmuan dan Keprofesian",
-        contact: "nadia@apps.ipb.ac.id",
+        contact: "nadia@apps.ipb.ac.id | 081234567890",
         needType: "Poster / Feeds Instagram",
         title: "Webinar Nasional Riset Akustik & Instrumentasi Kelautan",
         deadline: "2026-12-29",
@@ -1275,28 +1294,10 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
         notes: "Gunakan palet hitam-kuning-ungu, logo sponsor terlampir di folder Drive.",
         outputLink: "",
         archiveName: ""
-      },
-      {
-        ticketId: "COPM002-231226",
-        createdAt: "2026-12-23 13:40",
-        senderName: "Raka Pratama",
-        division: "Divisi Sosial dan Lingkungan",
-        contact: "081298765432",
-        needType: "Reels / Video Promosi",
-        title: "Aftermovie Aksi Transplantasi Terumbu Karang",
-        deadline: "2026-12-25",
-        priority: "URGENT",
-        briefLink: "https://drive.google.com",
-        urgentReason: "Perubahan jadwal rilis dari pihak mitra eksternal",
-        status: "Selesai / Terbit",
-        pic: "Staf Video & Reels",
-        notes: "Durasi 45 detik rasio 9:16 siap tayang.",
-        outputLink: "https://drive.google.com",
-        archiveName: "20261225_DIVISI-SOSIAL-DAN-LINGKUNGAN_AFTERMOVIE-AKSI-TRANSPLANTASI_STAF-VIDEO"
       }
     ];
 
-    // State Management (Memastikan scriptUrl & PIN default selalu aktif lintas perangkat)
+    // State Management
     const savedConfig = JSON.parse(localStorage.getItem("copm_config")) || {};
     let config = {
       scriptUrl: (savedConfig.scriptUrl && savedConfig.scriptUrl.startsWith("https://")) ? savedConfig.scriptUrl : DEFAULT_CONFIG.scriptUrl,
@@ -1323,7 +1324,13 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3200);
+      setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function extractEmail(contactStr) {
+      if (!contactStr) return "";
+      const match = String(contactStr).match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+      return match ? match[0].trim() : "";
     }
 
     function updateSyncIndicator() {
@@ -1386,13 +1393,17 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
       const now = new Date();
       const createdAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
 
+      const emailVal = document.getElementById("senderEmail").value.trim();
+      const phoneVal = document.getElementById("senderPhone").value.trim();
+      const combinedContact = phoneVal ? `${emailVal} | ${phoneVal}` : emailVal;
+
       const newTicket = {
         action: "create",
         ticketId: generateLocalTicketId(),
         createdAt,
         senderName: document.getElementById("senderName").value.trim(),
         division: document.getElementById("division").value,
-        contact: document.getElementById("contact").value.trim(),
+        contact: combinedContact,
         needType: document.getElementById("needType").value,
         title: document.getElementById("title").value.trim(),
         deadline: document.getElementById("deadline").value,
@@ -1407,7 +1418,6 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
         secretaryEmail: config.secretaryEmail
       };
 
-      // Kirim ke Google Apps Script menggunakan text/plain agar bebas CORS preflight di semua browser/HP
       if (config.scriptUrl && config.scriptUrl.startsWith("https://")) {
         try {
           const res = await fetch(config.scriptUrl, {
@@ -1420,7 +1430,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
           const json = await res.json();
           if (json && json.ok) {
             if (json.ticketId) newTicket.ticketId = json.ticketId;
-            showToast("Tersimpan ke Google Sheets & Email Terkirim!");
+            showToast("Tersimpan ke Google Sheets & Tanda Terima Email Terkirim!");
           } else {
             showToast("Gagal dari server Sheets: " + (json.error || "Unknown error"));
           }
@@ -1658,6 +1668,14 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
       return `${cleanDate}_${cleanDiv}_${cleanTitle}_${cleanPic}`;
     }
 
+    function handleStatusSelectChange(ticketId) {
+      const st = document.getElementById(`admStatus_${ticketId}`).value;
+      const hintBox = document.getElementById(`emailHint_${ticketId}`);
+      if (hintBox) {
+        hintBox.style.display = st === "Selesai / Terbit" ? "flex" : "none";
+      }
+    }
+
     function renderAdminTickets() {
       const q = document.getElementById("searchAdmin").value.toLowerCase();
       const divF = document.getElementById("filterDivAdmin").value;
@@ -1674,6 +1692,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
       container.innerHTML = filtered.map(t => {
         const picOptions = [`<option value="Belum Ditentukan" ${t.pic === "Belum Ditentukan" ? "selected" : ""}>-- Pilih PIC --</option>`]
           .concat(pics.map(p => `<option value="${p.name}" ${t.pic === p.name ? "selected" : ""}>${p.name}</option>`)).join("");
+        const reqEmail = extractEmail(t.contact);
 
         return `
           <div class="ticket-item">
@@ -1697,7 +1716,7 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
             <div class="admin-controls">
               <div class="form-group">
                 <label>Status Pengerjaan</label>
-                <select id="admStatus_${t.ticketId}">
+                <select id="admStatus_${t.ticketId}" onchange="handleStatusSelectChange('${t.ticketId}')">
                   <option value="Menunggu Verifikasi" ${t.status === "Menunggu Verifikasi" ? "selected" : ""}>Menunggu Verifikasi</option>
                   <option value="Sedang Dikerjakan" ${t.status === "Sedang Dikerjakan" ? "selected" : ""}>Sedang Dikerjakan</option>
                   <option value="Tahap Revisi" ${t.status === "Tahap Revisi" ? "selected" : ""}>Tahap Revisi</option>
@@ -1715,6 +1734,13 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
                 <input type="url" id="admOut_${t.ticketId}" value="${t.outputLink || ""}" placeholder="https://drive.google.com/..." />
               </div>
 
+              <div class="email-auto-note" id="emailHint_${t.ticketId}" style="display:${t.status === "Selesai / Terbit" ? "flex" : "none"};">
+                <span>✉️</span>
+                <span>${reqEmail
+                  ? `Saat disimpan dengan status <strong>Selesai / Terbit</strong>, link hasil otomatis dikirim via email ke <strong>${reqEmail}</strong>.`
+                  : `Pemohon ini tidak mencantumkan alamat email (hanya kontak teks/WA), sehingga email tidak dapat dikirim otomatis.`}</span>
+              </div>
+
               <div class="form-group full">
                 <label>Catatan / Arahan Revisi Sekretaris</label>
                 <input type="text" id="admNotes_${t.ticketId}" value="${t.notes || ""}" placeholder="Catatan progres atau instruksi revisi..." />
@@ -1722,7 +1748,10 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
             </div>
 
             <div class="admin-actions-row">
-              <button type="button" class="btn btn-yellow btn-sm" onclick="saveTicketUpdate('${t.ticketId}')">💾 Simpan Perubahan</button>
+              <button type="button" class="btn btn-yellow btn-sm" id="btnSave_${t.ticketId}" onclick="saveTicketUpdate('${t.ticketId}', false)">💾 Simpan Perubahan</button>
+              ${t.status === "Selesai / Terbit" && reqEmail ? `
+                <button type="button" class="btn btn-purple btn-sm" onclick="saveTicketUpdate('${t.ticketId}', true)">✉️ Kirim Ulang Email Hasil ke Pemohon</button>
+              ` : ""}
               <button type="button" class="btn btn-wa btn-sm" onclick="sendWaReminder('${t.ticketId}')">📲 Kirim WA Reminder ke PIC</button>
             </div>
           </div>
@@ -1730,10 +1759,14 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
       }).join("");
     }
 
-    async function saveTicketUpdate(ticketId) {
+    async function saveTicketUpdate(ticketId, forceNotify = false) {
       const idx = tickets.findIndex(t => t.ticketId === ticketId);
       if (idx === -1) return;
 
+      const btn = document.getElementById(`btnSave_${ticketId}`);
+      if (btn) btn.disabled = true;
+
+      const prevStatus = tickets[idx].status;
       const newStatus = document.getElementById(`admStatus_${ticketId}`).value;
       const newPic = document.getElementById(`admPic_${ticketId}`).value;
       const newOut = document.getElementById(`admOut_${ticketId}`).value.trim();
@@ -1751,28 +1784,42 @@ dialog.cmd::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
 
       if (config.scriptUrl && config.scriptUrl.startsWith("https://")) {
         try {
-          await fetch(config.scriptUrl, {
+          const res = await fetch(config.scriptUrl, {
             method: "POST",
             headers: {
               "Content-Type": "text/plain;charset=utf-8"
             },
             body: JSON.stringify({
-              action: "update",
+              action: forceNotify ? "resend_completed_email" : "update",
               ticketId,
               status: newStatus,
               pic: newPic,
               outputLink: newOut,
               notes: newNotes,
-              archiveName
+              archiveName,
+              forceNotify: forceNotify || (newStatus === "Selesai / Terbit" && prevStatus !== "Selesai / Terbit")
             })
           });
-          showToast("Perubahan disinkronkan ke Google Sheets!");
+          const json = await res.json();
+          if (json && json.ok) {
+            if (json.emailSent) {
+              showToast(`Tersimpan & email hasil terkirim ke ${json.emailTarget}!`);
+            } else if (newStatus === "Selesai / Terbit" && json.emailError) {
+              showToast(`Tersimpan, namun gagal kirim email: ${json.emailError}`);
+            } else {
+              showToast("Perubahan disinkronkan ke Google Sheets!");
+            }
+          } else {
+            showToast("Gagal sinkronisasi: " + (json.error || "Unknown error"));
+          }
         } catch (e) {
           showToast("Tersimpan lokal (gagal sinkronisasi Sheets).");
         }
       } else {
         showToast("Status & arsip COPM berhasil diperbarui!");
       }
+
+      if (btn) btn.disabled = false;
     }
 
     function sendWaReminder(ticketId) {
